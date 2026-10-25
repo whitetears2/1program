@@ -1,8 +1,9 @@
 #include "Keeper.h"
-#include <iostream>
+#include <stdexcept>
 
 Keeper::Keeper() : objects(nullptr), count(0) {
-    std::cout << "Keeper: конструктор без параметров\n";
+    std::cout << "Keeper " << this
+        << ": konstruktor bez parametrov\n";
 }
 
 Keeper::~Keeper() {
@@ -12,17 +13,84 @@ Keeper::~Keeper() {
 
     delete[] objects;
 
-    std::cout << "Keeper: деструктор\n";
+    std::cout << "Keeper " << this << ": destruktor\n";
+}
+
+void Keeper::checkIndex(int index) const {
+    if (index < 0 || index >= count) {
+        throw std::out_of_range(
+            "Zhivotnogo s takim nomerom net."
+        );
+    }
+}
+
+void Keeper::add(const Base& animal) {
+    Base** newObjects =
+        new Base * [static_cast<std::size_t>(count) + 1];
+
+    for (int i = 0; i < count; ++i) {
+        newObjects[i] = objects[i];
+    }
+
+    try {
+        newObjects[count] = animal.clone();
+    }
+    catch (...) {
+        delete[] newObjects;
+        throw;
+    }
+
+    delete[] objects;
+
+    objects = newObjects;
+    ++count;
+}
+
+void Keeper::remove(int index) {
+    checkIndex(index);
+
+    delete objects[index];
+
+    for (int i = index; i < count - 1; ++i) {
+        objects[i] = objects[i + 1];
+    }
+
+    --count;
+
+    if (count == 0) {
+        delete[] objects;
+        objects = nullptr;
+    }
+    else {
+        objects[count] = nullptr;
+    }
+}
+
+void Keeper::edit(int index) {
+    checkIndex(index);
+
+    Base* edited = objects[index]->clone();
+
+    try {
+        edited->read();
+    }
+    catch (...) {
+        delete edited;
+        throw;
+    }
+
+    delete objects[index];
+    objects[index] = edited;
 }
 
 void Keeper::showAll() const {
     if (count == 0) {
-        std::cout << "Хранилище пустое.\n";
+        std::cout << "Khranilishche pustoe.\n";
         return;
     }
 
     for (int i = 0; i < count; ++i) {
-        std::cout << "\nОбъект №" << i + 1 << '\n';
+        std::cout << "\nZhivotnoe No " << i + 1 << '\n';
         objects[i]->print();
     }
 }

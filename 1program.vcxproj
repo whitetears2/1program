@@ -124,11 +124,17 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Base.cpp" />
+    <ClCompile Include="Bird.cpp" />
+    <ClCompile Include="Cat.cpp" />
+    <ClCompile Include="Fish.cpp" />
     <ClCompile Include="Keeper.cpp" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Base.h" />
+    <ClInclude Include="Bird.h" />
+    <ClInclude Include="Cat.h" />
+    <ClInclude Include="Fish.h" />
     <ClInclude Include="Keeper.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
