@@ -3,8 +3,7 @@
 
 Base::Base()
     : breed("Ne ukazana"), color("Ne ukazan") {
-    std::cout << "Base " << this
-        << ": konstruktor bez parametrov\n";
+    std::cout << "Base: konstruktor bez parametrov\n";
 }
 
 Base::Base(const std::string& breed, const std::string& color)
@@ -12,14 +11,12 @@ Base::Base(const std::string& breed, const std::string& color)
     validateText(breed);
     validateText(color);
 
-    std::cout << "Base " << this
-        << ": konstruktor s parametrami\n";
+    std::cout << "Base: konstruktor s parametrami\n";
 }
 
 Base::Base(const Base& other)
     : breed(other.breed), color(other.color) {
-    std::cout << "Base " << this
-        << ": konstruktor kopirovaniya\n";
+    std::cout << "Base: konstruktor kopirovaniya\n";
 }
 
 Base& Base::operator=(const Base& other) {
@@ -32,7 +29,7 @@ Base& Base::operator=(const Base& other) {
 }
 
 Base::~Base() {
-    std::cout << "Base " << this << ": destruktor\n";
+    std::cout << "Base: destruktor\n";
 }
 
 const std::string& Base::getBreed() const {

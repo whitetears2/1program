@@ -2,8 +2,7 @@
 
 Cat::Cat()
     : Base(), owner("Ne ukazan"), name("Ne ukazana") {
-    std::cout << "Cat " << this
-        << ": konstruktor bez parametrov\n";
+    std::cout << "Cat: konstruktor bez parametrov\n";
 }
 
 Cat::Cat(
@@ -16,14 +15,12 @@ Cat::Cat(
     validateText(owner);
     validateText(name);
 
-    std::cout << "Cat " << this
-        << ": konstruktor s parametrami\n";
+    std::cout << "Cat: konstruktor s parametrami\n";
 }
 
 Cat::Cat(const Cat& other)
     : Base(other), owner(other.owner), name(other.name) {
-    std::cout << "Cat " << this
-        << ": konstruktor kopirovaniya\n";
+    std::cout << "Cat: konstruktor kopirovaniya\n";
 }
 
 Cat& Cat::operator=(const Cat& other) {
@@ -37,7 +34,7 @@ Cat& Cat::operator=(const Cat& other) {
 }
 
 Cat::~Cat() {
-    std::cout << "Cat " << this << ": destruktor\n";
+    std::cout << "Cat: destruktor\n";
 }
 
 const std::string& Cat::getOwner() const {

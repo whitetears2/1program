@@ -33,6 +33,27 @@ int readNumber(const char* prompt) {
     return number;
 }
 
+std::string readFilename() {
+    std::cout << "Imya fayla, naprimer animals.txt: ";
+
+    std::string filename;
+
+    if (!std::getline(std::cin, filename)) {
+        throw std::runtime_error(
+            "Ne udalos prochitat imya fayla."
+        );
+    }
+
+    if (filename.find_first_not_of(" \t\r\n")
+        == std::string::npos) {
+        throw std::invalid_argument(
+            "Imya fayla ne mozhet byt pustym."
+        );
+    }
+
+    return filename;
+}
+
 int readIndex(const Keeper& keeper) {
     int number = readNumber("Nomer zhivotnogo: ");
 
@@ -94,6 +115,9 @@ int main() {
             std::cout << "3. Izmenit zhivotnoe\n";
             std::cout << "4. Udalit zhivotnoe\n";
             std::cout << "5. Kolichestvo zhivotnykh\n";
+            std::cout << "6. Sokhranit v fayl\n";
+            std::cout << "7. Zagruzit iz fayla\n";
+            std::cout << "8. Proverit kopirovanie\n";
             std::cout << "0. Vykhod\n";
 
             int choice = readNumber("Vyberite deystvie: ");
@@ -122,7 +146,48 @@ int main() {
                     << keeper.getCount() << '\n';
                 break;
 
+            case 6:
+                keeper.save(readFilename());
+                std::cout << "Dannye sokhraneny.\n";
+                break;
+
+            case 7:
+                std::cout
+                    << "Zagruzka zamenit tekushchie dannye.\n";
+
+                keeper.load(readFilename());
+
+                std::cout << "Dannye zagruzheny.\n";
+                break;
+
+            case 8: {
+                Keeper copy(keeper);
+
+                Keeper assigned;
+                assigned = keeper;
+
+                std::cout << "\nKopiya khranilishcha:\n";
+                copy.showAll();
+
+                std::cout << "\nRezultat prisvaivaniya:\n";
+                assigned.showAll();
+
+                if (copy.getCount() > 0) {
+                    copy.remove(0);
+
+                    std::cout
+                        << "\nIz kopii udaleno pervoe zhivotnoe.\n"
+                        << "V kopii: " << copy.getCount() << '\n'
+                        << "V originale: "
+                        << keeper.getCount() << '\n';
+                }
+
+                break;
+            }
+
             case 0:
+                std::cout
+                    << "Vykhod. Avtosokhraneniya net.\n";
                 return 0;
 
             default:

@@ -2,8 +2,7 @@
 
 Fish::Fish()
     : Base(), foodType("Ne ukazan") {
-    std::cout << "Fish " << this
-        << ": konstruktor bez parametrov\n";
+    std::cout << "Fish: konstruktor bez parametrov\n";
 }
 
 Fish::Fish(
@@ -14,14 +13,12 @@ Fish::Fish(
     : Base(breed, color), foodType(foodType) {
     validateText(foodType);
 
-    std::cout << "Fish " << this
-        << ": konstruktor s parametrami\n";
+    std::cout << "Fish: konstruktor s parametrami\n";
 }
 
 Fish::Fish(const Fish& other)
     : Base(other), foodType(other.foodType) {
-    std::cout << "Fish " << this
-        << ": konstruktor kopirovaniya\n";
+    std::cout << "Fish: konstruktor kopirovaniya\n";
 }
 
 Fish& Fish::operator=(const Fish& other) {
@@ -34,7 +31,7 @@ Fish& Fish::operator=(const Fish& other) {
 }
 
 Fish::~Fish() {
-    std::cout << "Fish " << this << ": destruktor\n";
+    std::cout << "Fish: destruktor\n";
 }
 
 const std::string& Fish::getFoodType() const {

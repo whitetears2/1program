@@ -2,8 +2,7 @@
 
 Bird::Bird()
     : Base(), food("Ne ukazano"), habitat("Ne ukazano") {
-    std::cout << "Bird " << this
-        << ": konstruktor bez parametrov\n";
+    std::cout << "Bird: konstruktor bez parametrov\n";
 }
 
 Bird::Bird(
@@ -16,14 +15,12 @@ Bird::Bird(
     validateText(food);
     validateText(habitat);
 
-    std::cout << "Bird " << this
-        << ": konstruktor s parametrami\n";
+    std::cout << "Bird: konstruktor s parametrami\n";
 }
 
 Bird::Bird(const Bird& other)
     : Base(other), food(other.food), habitat(other.habitat) {
-    std::cout << "Bird " << this
-        << ": konstruktor kopirovaniya\n";
+    std::cout << "Bird: konstruktor kopirovaniya\n";
 }
 
 Bird& Bird::operator=(const Bird& other) {
@@ -37,7 +34,7 @@ Bird& Bird::operator=(const Bird& other) {
 }
 
 Bird::~Bird() {
-    std::cout << "Bird " << this << ": destruktor\n";
+    std::cout << "Bird: destruktor\n";
 }
 
 const std::string& Bird::getFood() const {
